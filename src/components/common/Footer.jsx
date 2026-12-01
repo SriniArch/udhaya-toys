@@ -1,41 +1,61 @@
-import * as Route from '@/constants/routes';
-import logo from '@/images/logo-full.png';
+import * as ROUTE from '@/constants/routes';
 import React from 'react';
-import { useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 
 const Footer = () => {
   const { pathname } = useLocation();
 
-  const visibleOnlyPath = [
-    Route.HOME,
-    Route.SHOP
-  ];
+  if (pathname.startsWith('/admin')) {
+    return null;
+  }
 
-  return !visibleOnlyPath.includes(pathname) ? null : (
+  return (
     <footer className="footer">
-      <div className="footer-col-1">
-        <strong>
-          <span>
-            Developed by
-            {' '}
-            <a href="https://github.com/jgudo">JULIUS GUEVARRA</a>
-          </span>
-        </strong>
-      </div>
-      <div className="footer-col-2">
-        <img alt="Footer logo" className="footer-logo" src={logo} />
-        <h5>
-          &copy;&nbsp;
-          {new Date().getFullYear()}
-        </h5>
-      </div>
-      <div className="footer-col-3">
-        <strong>
-          <span>
-            Fork this project &nbsp;
-            <a href="https://github.com/jgudo/ecommerce-react">HERE</a>
-          </span>
-        </strong>
+      <div className="wood-footer-grid">
+        <div>
+          <h3 className="serif-heading" style={{ fontSize: '2.6rem', margin: '0 0 1rem' }}>
+            Udhaya Wooden Toys
+          </h3>
+          <p style={{ fontSize: '1.4rem', lineHeight: 1.65, color: '#5c493c', maxWidth: '34rem' }}>
+            Handcrafted Montessori materials, wooden puzzles, and heirloom playthings made in India
+            with seasoned hardwood and child-safe, non-toxic finishes.
+          </p>
+          <p style={{ fontSize: '1.25rem', color: '#877567', marginTop: '1.6rem' }}>
+            © {new Date().getFullYear()} Udhaya Wooden Toys. All rights reserved.
+          </p>
+        </div>
+
+        <div>
+          <h4>Collections</h4>
+          <ul>
+            <li><Link to={`${ROUTE.SHOP}?category=montessori-toys`}>Montessori Toys</Link></li>
+            <li><Link to={`${ROUTE.SHOP}?category=wooden-puzzles`}>Wooden Puzzles</Link></li>
+            <li><Link to={`${ROUTE.SHOP}?category=building-blocks`}>Building Blocks</Link></li>
+            <li><Link to={`${ROUTE.SHOP}?category=sorting-and-stacking`}>Sorting &amp; Stacking</Link></li>
+            <li><Link to={`${ROUTE.SHOP}?category=musical-toys`}>Musical Toys</Link></li>
+            <li><Link to={`${ROUTE.SHOP}?category=pretend-play`}>Pretend Play</Link></li>
+            <li><Link to={`${ROUTE.SHOP}?category=baby-and-toddler-toys`}>Baby &amp; Toddler Toys</Link></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Customer Care</h4>
+          <ul>
+            <li><Link to={ROUTE.ABOUT}>About Our Craft</Link></li>
+            <li><Link to={ROUTE.SHIPPING_RETURNS}>Shipping &amp; Returns</Link></li>
+            <li><Link to={ROUTE.CONTACT}>Contact Us</Link></li>
+            <li><Link to={ROUTE.CHECKOUT}>Cart &amp; WhatsApp Order</Link></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Storefront</h4>
+          <ul>
+            <li><Link to={ROUTE.FEATURED_PRODUCTS}>Featured Toys</Link></li>
+            <li><Link to={ROUTE.RECOMMENDED_PRODUCTS}>Recommended</Link></li>
+            <li><Link to={ROUTE.ADMIN_LOGIN}>Store Admin</Link></li>
+          </ul>
+        </div>
       </div>
     </footer>
   );

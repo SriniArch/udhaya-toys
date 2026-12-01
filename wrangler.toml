@@ -1,0 +1,25 @@
+name = "wooden-toys"
+main = "worker/index.js"
+compatibility_date = "2024-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "wooden-toys"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+[[r2_buckets]]
+binding = "PRODUCT_IMAGES"
+bucket_name = "wooden-toys-images"
+
+[vars]
+# Set to your custom R2 public domain in production (e.g. https://images.udhayatoys.in)
+# Leave empty to serve uploaded R2 objects via the Worker's /media/<key> route
+PUBLIC_IMAGE_BASE_URL = ""
+SITE_URL = "https://udhayatoys.in"

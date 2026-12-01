@@ -3,18 +3,22 @@ import { useDispatch, useSelector } from 'react-redux';
 import { addToBasket as dispatchAddToBasket, removeFromBasket } from '@/redux/actions/basketActions';
 
 const useBasket = () => {
-  const { basket } = useSelector((state) => ({ basket: state.basket }));
+  const basket = useSelector((state) => state.basket);
   const dispatch = useDispatch();
 
   const isItemOnBasket = (id) => !!basket.find((item) => item.id === id);
 
-  const addToBasket = (product) => {
-    if (isItemOnBasket(product.id)) {
+  const addToBasket = (product, quantity = 1) => {
+    if (!product || product.stockQuantity <= 0) {
+      displayActionMessage('This toy is currently out of stock.', 'error');
+      return;
+    }
+    if (isItemOnBasket(product.id) && quantity === 1) {
       dispatch(removeFromBasket(product.id));
-      displayActionMessage('Item removed from basket', 'info');
+      displayActionMessage('Removed from cart', 'info');
     } else {
-      dispatch(dispatchAddToBasket(product));
-      displayActionMessage('Item added to basket', 'success');
+      dispatch(dispatchAddToBasket({ ...product, quantity }));
+      displayActionMessage('Added to cart', 'success');
     }
   };
 

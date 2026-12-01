@@ -1,65 +1,94 @@
-# Salinaka | E-commerce react app
-Simple ecommerce react js app with firebase [typescript].
-![Firebase Deploy](https://github.com/jgudo/ecommerce-react/workflows/Firebase%20Deploy/badge.svg)
+# Udhaya Wooden Toys — E-commerce Storefront & Admin
 
-### [Live demo](https://salinaka-ecommerce.web.app/)
+A single-brand wooden toys e-commerce store for the Indian market (`INR ₹`), built with **React**, **Vite**, **Redux**, and **Cloudflare Workers + D1 + R2** with **WhatsApp ordering**.
 
-![Salinaka screenshot](https://raw.githubusercontent.com/jgudo/ecommerce-react/master/static/screeny1.png)
-![Salinaka screenshot](https://raw.githubusercontent.com/jgudo/ecommerce-react/master/static/screeny2.png)
-![Salinaka screenshot](https://raw.githubusercontent.com/jgudo/ecommerce-react/master/static/screeny3.png)
-![Salinaka screenshot](https://raw.githubusercontent.com/jgudo/ecommerce-react/master/static/screeny7.png)
+## Architecture
 
-## Run Locally
-### 1. Install Dependencies
-```sh
-$ yarn install
-```
+- **Frontend:** React 17, Vite 5, React Router 5, Redux + Redux-Saga + Redux-Persist (cart persistence), Sass.
+- **Backend & Hosting:** Cloudflare Workers serving static assets from `dist/` and REST APIs under `/api/*`.
+- **Database:** Cloudflare D1 (`DB` binding) with integer paise (`price_paise`, `total_paise`) for all monetary values.
+- **Media Storage:** Cloudflare R2 (`PRODUCT_IMAGES` binding) for multi-image product uploads, served via `PUBLIC_IMAGE_BASE_URL` or `/media/*`.
+- **Order Flow:** Customers submit delivery details to `POST /api/orders`, creating a `PENDING_CONFIRMATION` order in D1 with server-calculated totals and an idempotency key, then open a prefilled `wa.me` WhatsApp message. Inventory is reserved/decremented transactionally only when an admin confirms the order.
 
-### 2. Create a new firebase project
-Login to your google account and create a new firebase project [here](https://console.firebase.google.com/u/0/)
+## Environment Variables & Secrets
 
-Create an `.env` file and add the following variables.
+### Worker Secrets (never commit)
+- `ADMIN_SESSION_SECRET` — Random secret (at least 32 characters) used to sign HMAC-SHA256 admin session cookies.
+  - Local dev: copy `.dev.vars.example` to `.dev.vars` and set `ADMIN_SESSION_SECRET`.
+  - Production: `npx wrangler secret put ADMIN_SESSION_SECRET`
 
-```
-// SAMPLE CONFIG .env, you should put the actual config details found on your project settings
+### Worker Vars (`wrangler.toml`)
+- `PUBLIC_IMAGE_BASE_URL` — Optional custom public domain for your R2 bucket (e.g. `https://images.udhayatoys.in`). Leave empty to serve uploaded images through the Worker's `/media/*` route.
+- `SITE_URL` — Canonical site origin used in `/sitemap.xml` and `/robots.txt`.
 
-VITE_FIREBASE_API_KEY=AIzaKJgkjhSdfSgkjhdkKJdkjowf
-VITE_FIREBASE_AUTH_DOMAIN=yourauthdomin.firebaseapp.com
-VITE_FIREBASE_DB_URL=https://yourdburl.firebaseio.com
-VITE_FIREBASE_PROJECT_ID=yourproject-id
-VITE_FIREBASE_STORAGE_BUCKET=yourstoragebucket.appspot.com
-VITE_FIREBASE_MSG_SENDER_ID=43597918523958
-VITE_FIREBASE_APP_ID=234598789798798fg3-034
+## Local Development
 
-``` 
+1. **Install dependencies:**
+   ```bash
+   npm install
+   ```
 
-After setting up necessary configuration,
-create a **Database** and choose **Cloud Firestore** and start in test mode
+2. **Create `.dev.vars`:**
+   ```bash
+   cp .dev.vars.example .dev.vars
+   ```
 
-### 3. Run development server
-```sh 
-$ yarn dev
-```
+3. **Apply D1 migrations & seed local data:**
+   ```bash
+   npm run db:migrate:local
+   npm run db:seed:local
+   ```
+   Local dev admin created by `seeds/seed.local.sql`:
+   - Email: `admin@udhayatoys.in`
+   - Password: `UdhayaAdmin2026`
 
----
+4. **Build frontend & run Cloudflare Worker + Vite:**
+   - Option A (Full Worker + D1 + R2 locally):
+     ```bash
+     npm run build
+     npm run dev:worker
+     ```
+   - Option B (Hot-reload Vite + local Worker API proxy):
+     - Terminal 1: `npm run dev:worker` (runs on `http://127.0.0.1:8787`)
+     - Terminal 2: `npm run dev` (runs on `http://localhost:3000` and proxies `/api` & `/media` to `8787`)
 
-## Build the project
-```sh
-$ yarn build
-```
+5. **Run tests & production build:**
+   ```bash
+   npm test
+   npm run build
+   ```
 
-## How to add products or perform CRUD operations for Admin
-1. Navigate to your site to `/signup`
-2. Create an account for yourself
-3. Go to your firestore collection `users collection` and edit the account you've just created. Change the role from `USER` to `ADMIN`.
-4. Reload or sigin again to see the changes. 
+## Cloudflare Production Deployment
 
-**Firebase Admin to be integrated soon**
+1. **Create D1 database & R2 bucket:**
+   ```bash
+   npx wrangler d1 create wooden-toys
+   npx wrangler r2 bucket create wooden-toys-images
+   ```
+   Update `database_id` in `wrangler.toml` with the ID returned by `wrangler d1 create`.
 
-## Features
+2. **Set production secret:**
+   ```bash
+   npx wrangler secret put ADMIN_SESSION_SECRET
+   ```
 
-* Admin CRUD operations
-* Firebase authentication
-* Firebase auth provider authentication
-* Account creation and edit
+3. **Apply remote migrations & seed catalog:**
+   ```bash
+   npm run db:migrate:remote
+   npx wrangler d1 execute DB --remote --file=./seeds/seed.sql
+   ```
 
+4. **Create a production admin user:**
+   ```bash
+   node scripts/create-admin-sql.mjs you@yourdomain.com "YourStrongPassword!" "Store Admin" > /tmp/admin.sql
+   npx wrangler d1 execute DB --remote --file=/tmp/admin.sql
+   rm /tmp/admin.sql
+   ```
+
+5. **Deploy:**
+   ```bash
+   npm run deploy
+   ```
+   Or connect this GitHub repository to **Cloudflare Workers Builds** with:
+   - Build command: `npm run build`
+   - Deploy command: `npx wrangler deploy`

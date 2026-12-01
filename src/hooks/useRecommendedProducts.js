@@ -1,8 +1,8 @@
+import { fetchProducts } from '@/services/api';
 import { useDidMount } from '@/hooks';
 import { useEffect, useState } from 'react';
-import firebase from '@/services/firebase';
 
-const useRecommendedProducts = (itemsCount) => {
+const useRecommendedProducts = (itemsCount = 6) => {
   const [recommendedProducts, setRecommendedProducts] = useState([]);
   const [isLoading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -12,31 +12,15 @@ const useRecommendedProducts = (itemsCount) => {
     try {
       setLoading(true);
       setError('');
-
-      const docs = await firebase.getRecommendedProducts(itemsCount);
-
-      if (docs.empty) {
-        if (didMount) {
-          setError('No recommended products found.');
-          setLoading(false);
-        }
-      } else {
-        const items = [];
-
-        docs.forEach((snap) => {
-          const data = snap.data();
-          items.push({ id: snap.ref.id, ...data });
-        });
-
-        if (didMount) {
-          setRecommendedProducts(items);
-          setLoading(false);
-        }
+      const res = await fetchProducts({ recommended: 'true', limit: itemsCount });
+      if (didMount) {
+        setRecommendedProducts(res.products || []);
+        setLoading(false);
       }
     } catch (e) {
       if (didMount) {
-        setError('Failed to fetch recommended products');
         setLoading(false);
+        setError(e?.message || 'Failed to load recommended wooden toys.');
       }
     }
   };
@@ -47,9 +31,11 @@ const useRecommendedProducts = (itemsCount) => {
     }
   }, []);
 
-
   return {
-    recommendedProducts, fetchRecommendedProducts, isLoading, error
+    recommendedProducts,
+    fetchRecommendedProducts,
+    isLoading,
+    error
   };
 };
 

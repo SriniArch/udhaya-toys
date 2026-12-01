@@ -1,89 +1,59 @@
+import { ShoppingOutlined } from '@ant-design/icons';
 import { BasketToggle } from '@/components/basket';
-import { HOME, SIGNIN } from '@/constants/routes';
+import { ABOUT, CONTACT, HOME, SHOP } from '@/constants/routes';
 import PropType from 'prop-types';
 import React from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import UserNav from '@/views/account/components/UserAvatar';
+import { Link } from 'react-router-dom';
 import Badge from './Badge';
-import FiltersToggle from './FiltersToggle';
 import SearchBar from './SearchBar';
 
-const Navigation = (props) => {
-  const {
-    isAuthenticating, basketLength, disabledPaths, user
-  } = props;
-  const { pathname } = useLocation();
-
-  const onClickLink = (e) => {
-    if (isAuthenticating) e.preventDefault();
-  };
-
-  return (
-    <nav className="mobile-navigation">
-      <div className="mobile-navigation-main">
-        <div className="mobile-navigation-logo">
-          <Link onClick={onClickLink} to={HOME}>
-            <h2>SALINAKA</h2>
-          </Link>
-        </div>
-
-        <BasketToggle>
-          {({ onClickToggle }) => (
-            <button
-              className="button-link navigation-menu-link basket-toggle"
-              onClick={onClickToggle}
-              disabled={disabledPaths.includes(pathname)}
-              type="button"
-            >
-
-              <Badge count={basketLength}>
-                <i className="fa fa-shopping-bag" style={{ fontSize: '2rem' }} />
-              </Badge>
-            </button>
-          )}
-        </BasketToggle>
-        <ul className="mobile-navigation-menu">
-          {user ? (
-            <li className="mobile-navigation-item">
-              <UserNav />
-            </li>
-          ) : (
-            <>
-              {pathname !== SIGNIN && (
-                <li className="mobile-navigation-item">
-                  <Link
-                    className="navigation-menu-link"
-                    onClick={onClickLink}
-                    to={SIGNIN}
-                  >
-                    Sign In
-                  </Link>
-                </li>
-              )}
-            </>
-          )}
-        </ul>
+const MobileNavigation = ({ basketLength, disabledPaths, pathname }) => (
+  <nav className="mobile-navigation" aria-label="Mobile navigation">
+    <div className="mobile-navigation-main">
+      <div className="mobile-navigation-logo">
+        <Link to={HOME} className="brand-wordmark" style={{ fontSize: '2rem' }}>
+          <span>Udhaya Toys</span>
+        </Link>
       </div>
-      <div className="mobile-navigation-sec">
-        <SearchBar />
-        <FiltersToggle>
-          <button className="button-link button-small" type="button">
-            <i className="fa fa-filter" />
+
+      <ul className="mobile-navigation-menu" style={{ gap: '1.2rem' }}>
+        <li className="mobile-navigation-item">
+          <Link className="navigation-menu-link" to={SHOP}>Shop</Link>
+        </li>
+        <li className="mobile-navigation-item">
+          <Link className="navigation-menu-link" to={ABOUT}>About</Link>
+        </li>
+        <li className="mobile-navigation-item">
+          <Link className="navigation-menu-link" to={CONTACT}>Contact</Link>
+        </li>
+      </ul>
+
+      <BasketToggle>
+        {({ onClickToggle }) => (
+          <button
+            aria-label="Open shopping cart"
+            className="button-link navigation-menu-link basket-toggle"
+            onClick={onClickToggle}
+            disabled={disabledPaths.includes(pathname)}
+            type="button"
+          >
+            <Badge count={basketLength}>
+              <ShoppingOutlined style={{ fontSize: '2.2rem' }} />
+            </Badge>
           </button>
-        </FiltersToggle>
-      </div>
-    </nav>
-  );
-};
+        )}
+      </BasketToggle>
+    </div>
+    <div className="mobile-navigation-sec">
+      <SearchBar />
+    </div>
+  </nav>
+);
 
-Navigation.propTypes = {
-  isAuthenticating: PropType.bool.isRequired,
+MobileNavigation.propTypes = {
   basketLength: PropType.number.isRequired,
   disabledPaths: PropType.arrayOf(PropType.string).isRequired,
-  user: PropType.oneOfType([
-    PropType.bool,
-    PropType.object
-  ]).isRequired
+  pathname: PropType.string.isRequired
 };
 
-export default Navigation;
+export default MobileNavigation;

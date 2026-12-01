@@ -1,0 +1,4 @@
+# Local secrets for `wrangler dev` (copy to `.dev.vars` and never commit `.dev.vars`)
+ADMIN_SESSION_SECRET=replace-with-a-long-random-secret-at-least-32-chars
+# Optional: comma-separated allowed origins for CORS/CSRF in local dev
+ALLOWED_ORIGINS=http://localhost:3000,http://127.0.0.1:8787

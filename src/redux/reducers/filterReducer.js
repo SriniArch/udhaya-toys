@@ -1,18 +1,23 @@
 import {
   APPLY_FILTER,
   CLEAR_RECENT_SEARCH,
-  REMOVE_SELECTED_RECENT, RESET_FILTER, SET_BRAND_FILTER,
+  REMOVE_SELECTED_RECENT,
+  RESET_FILTER,
+  SET_BRAND_FILTER,
   SET_MAX_PRICE_FILTER,
-  SET_MIN_PRICE_FILTER, SET_TEXT_FILTER
+  SET_MIN_PRICE_FILTER,
+  SET_TEXT_FILTER
 } from '@/constants/constants';
 
 const initState = {
   recent: [],
   keyword: '',
-  brand: '',
+  category: '',
+  ageGroup: '',
+  inStockOnly: false,
   minPrice: 0,
   maxPrice: 0,
-  sortBy: ''
+  sortBy: 'featured'
 };
 
 export default (state = initState, action) => {
@@ -20,13 +25,15 @@ export default (state = initState, action) => {
     case SET_TEXT_FILTER:
       return {
         ...state,
-        recent: (!!state.recent.find((n) => n === action.payload) || action.payload === '') ? state.recent : [action.payload, ...state.recent],
+        recent: (state.recent.includes(action.payload) || action.payload === '')
+          ? state.recent
+          : [action.payload, ...state.recent.slice(0, 5)],
         keyword: action.payload
       };
     case SET_BRAND_FILTER:
       return {
         ...state,
-        brand: action.payload
+        category: action.payload
       };
     case SET_MAX_PRICE_FILTER:
       return {

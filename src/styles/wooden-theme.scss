@@ -1,0 +1,839 @@
+// Premium Minimalist Wooden Toys Theme
+
+body {
+  background-color: var(--wood-cream);
+  color: var(--wood-espresso);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .serif-heading {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  color: var(--wood-espresso);
+  letter-spacing: -0.01em;
+}
+
+.content {
+  padding-top: 9rem;
+  min-height: 72vh;
+}
+
+.navigation {
+  background: var(--nav-bg);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(200, 169, 134, 0.25);
+
+  .brand-wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    text-decoration: none;
+    color: var(--wood-espresso);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+
+  .brand-badge {
+    width: 3.4rem;
+    height: 3.4rem;
+    border-radius: 10px;
+    background: var(--wood-sand);
+    border: 1px solid var(--wood-beige);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+
+    img {
+      width: 2.6rem;
+      height: 2.6rem;
+      object-fit: contain;
+    }
+  }
+}
+
+.button,
+button.button {
+  border-radius: 10px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(59, 40, 27, 0.12);
+  }
+}
+
+.button-earthy {
+  background-color: var(--wood-terracotta);
+  color: #fffdf9;
+  border: 1px solid var(--wood-terracotta);
+
+  &:hover:not(:disabled) {
+    background-color: #9f5934;
+    border-color: #9f5934;
+  }
+}
+
+.button-whatsapp {
+  background-color: #1f7a4c;
+  color: #fffdf9;
+  border: 1px solid #1f7a4c;
+
+  &:hover:not(:disabled) {
+    background-color: #18623d;
+  }
+}
+
+// Hero Section
+.wood-hero {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 3.2rem;
+  align-items: center;
+  background: linear-gradient(135deg, #fffdf9 0%, #f3ece1 100%);
+  border: 1px solid var(--wood-beige);
+  border-radius: 24px;
+  padding: 4.8rem 4.4rem;
+  margin-bottom: 5rem;
+  box-shadow: 0 20px 50px rgba(59, 40, 27, 0.05);
+
+  @media (max-width: 860px) {
+    grid-template-columns: 1fr;
+    padding: 2.8rem 2.2rem;
+    gap: 2.4rem;
+  }
+
+  .wood-hero-eyebrow {
+    display: inline-block;
+    font-size: 1.2rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--wood-terracotta);
+    margin-bottom: 1.2rem;
+  }
+
+  h1 {
+    font-size: clamp(3.4rem, 4.5vw, 5.4rem);
+    line-height: 1.08;
+    margin: 0 0 1.6rem;
+    font-weight: 600;
+  }
+
+  p {
+    font-size: 1.6rem;
+    line-height: 1.65;
+    color: #5c493c;
+    max-width: 54rem;
+    margin-bottom: 2.4rem;
+  }
+
+  .wood-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+    align-items: center;
+  }
+
+  .wood-hero-trust {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    margin-top: 2.6rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--wood-beige);
+    font-size: 1.3rem;
+    color: #6e4b32;
+    font-weight: 500;
+  }
+
+  .wood-hero-visual {
+    background: #fbf7f0;
+    border: 1px solid var(--wood-beige);
+    border-radius: 20px;
+    padding: 2.4rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    img {
+      width: 100%;
+      max-width: 38rem;
+      height: auto;
+      object-fit: contain;
+    }
+  }
+}
+
+// Category Pills Grid
+.wood-categories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(21rem, 1fr));
+  gap: 1.6rem;
+  margin-bottom: 5rem;
+}
+
+.wood-category-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2rem;
+  background: var(--wood-ivory);
+  border: 1px solid var(--wood-beige);
+  border-radius: 16px;
+  text-decoration: none;
+  color: var(--wood-espresso);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    border-color: var(--wood-terracotta);
+    box-shadow: 0 12px 26px rgba(59, 40, 27, 0.06);
+  }
+
+  h3 {
+    font-size: 2.1rem;
+    margin: 0 0 0.6rem;
+  }
+
+  p {
+    font-size: 1.3rem;
+    line-height: 1.5;
+    color: #6d594b;
+    margin: 0 0 1.2rem;
+  }
+
+  .wood-category-count {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--wood-terracotta);
+  }
+}
+
+// Product Cards
+.product-card,
+.product-display {
+  border-radius: 16px;
+  background: var(--wood-ivory);
+  border: 1px solid var(--wood-beige);
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 32px rgba(59, 40, 27, 0.08);
+  }
+}
+
+.product-card-img-wrapper,
+.product-display-img {
+  background: #fbf7f0;
+  border-bottom: 1px solid rgba(228, 215, 197, 0.6);
+  position: relative;
+}
+
+.wood-product-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--wood-ivory);
+  border: 1px solid var(--wood-beige);
+  border-radius: 18px;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 34px rgba(59, 40, 27, 0.08);
+  }
+
+  .wood-product-thumb {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    background: #fbf7f0;
+    overflow: hidden;
+    display: block;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    &:hover img {
+      transform: scale(1.04);
+    }
+  }
+
+  .wood-age-badge {
+    position: absolute;
+    top: 1.2rem;
+    left: 1.2rem;
+    background: rgba(255, 253, 249, 0.94);
+    border: 1px solid var(--wood-beige);
+    color: var(--wood-bark);
+    padding: 0.4rem 1rem;
+    border-radius: 999px;
+    font-size: 1.15rem;
+    font-weight: 600;
+  }
+
+  .wood-stock-badge {
+    position: absolute;
+    top: 1.2rem;
+    right: 1.2rem;
+    background: rgba(185, 74, 62, 0.92);
+    color: #fff;
+    padding: 0.4rem 1rem;
+    border-radius: 999px;
+    font-size: 1.15rem;
+    font-weight: 600;
+  }
+
+  .wood-product-body {
+    padding: 1.8rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .wood-product-cat {
+    font-size: 1.15rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--wood-terracotta);
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+  }
+
+  .wood-product-title {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 2.2rem;
+    font-weight: 600;
+    line-height: 1.2;
+    margin: 0 0 0.6rem;
+    color: var(--wood-espresso);
+    text-decoration: none;
+  }
+
+  .wood-product-desc {
+    font-size: 1.35rem;
+    line-height: 1.5;
+    color: #6b5749;
+    margin: 0 0 1.4rem;
+    flex: 1;
+  }
+
+  .wood-product-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid rgba(228, 215, 197, 0.6);
+  }
+
+  .wood-price-group {
+    display: flex;
+    align-items: baseline;
+    gap: 0.8rem;
+
+    .wood-price {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--wood-espresso);
+    }
+
+    .wood-compare-price {
+      font-size: 1.35rem;
+      color: #9b887a;
+      text-decoration: line-through;
+    }
+  }
+}
+
+.wood-products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(27rem, 1fr));
+  gap: 2.4rem;
+}
+
+// Shop filter bar
+.wood-shop-layout {
+  display: grid;
+  grid-template-columns: 26rem 1fr;
+  gap: 3.2rem;
+  align-items: start;
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.wood-filter-panel {
+  background: var(--wood-ivory);
+  border: 1px solid var(--wood-beige);
+  border-radius: 18px;
+  padding: 2.2rem;
+  position: sticky;
+  top: 10rem;
+
+  @media (max-width: 900px) {
+    position: static;
+  }
+
+  h3 {
+    font-size: 2.2rem;
+    margin: 0 0 1.6rem;
+  }
+
+  .wood-filter-group {
+    margin-bottom: 2rem;
+
+    label.wood-filter-label {
+      display: block;
+      font-size: 1.25rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--wood-bark);
+      margin-bottom: 0.8rem;
+    }
+  }
+
+  .wood-filter-chips {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .wood-chip-btn {
+    text-align: left;
+    padding: 0.8rem 1.2rem;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--wood-espresso);
+    font-size: 1.35rem;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+
+    &:hover {
+      background: var(--wood-sand);
+    }
+
+    &.is-active {
+      background: var(--wood-sand);
+      border-color: var(--wood-terracotta);
+      font-weight: 600;
+      color: var(--wood-bark);
+    }
+  }
+}
+
+// Product Detail Page
+.wood-pdp {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 4.4rem;
+  align-items: start;
+  margin-top: 2.4rem;
+
+  @media (max-width: 860px) {
+    grid-template-columns: 1fr;
+    gap: 2.8rem;
+  }
+
+  .wood-gallery-main {
+    background: #fbf7f0;
+    border: 1px solid var(--wood-beige);
+    border-radius: 20px;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .wood-gallery-thumbs {
+    display: flex;
+    gap: 1.2rem;
+    margin-top: 1.2rem;
+    flex-wrap: wrap;
+
+    button {
+      width: 7.6rem;
+      height: 7.6rem;
+      padding: 0;
+      border-radius: 12px;
+      border: 2px solid var(--wood-beige);
+      overflow: hidden;
+      background: #fbf7f0;
+      cursor: pointer;
+
+      &.is-active {
+        border-color: var(--wood-terracotta);
+      }
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+  }
+
+  .wood-pdp-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .wood-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.45rem 1.2rem;
+    border-radius: 999px;
+    background: var(--wood-sand);
+    border: 1px solid var(--wood-beige);
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--wood-bark);
+  }
+
+  .wood-benefits-list {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 2rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+    gap: 0.8rem;
+
+    li {
+      background: var(--wood-ivory);
+      border: 1px solid var(--wood-beige);
+      border-radius: 10px;
+      padding: 0.9rem 1.2rem;
+      font-size: 1.35rem;
+      color: var(--wood-espresso);
+    }
+  }
+
+  .wood-specs-card {
+    background: var(--wood-ivory);
+    border: 1px solid var(--wood-beige);
+    border-radius: 16px;
+    padding: 1.8rem 2rem;
+    margin-top: 2.4rem;
+
+    dl {
+      display: grid;
+      grid-template-columns: 14rem 1fr;
+      gap: 1rem 1.6rem;
+      margin: 0;
+      font-size: 1.4rem;
+
+      @media (max-width: 520px) {
+        grid-template-columns: 1fr;
+      }
+
+      dt {
+        font-weight: 600;
+        color: var(--wood-bark);
+      }
+
+      dd {
+        margin: 0;
+        color: #5c493c;
+      }
+    }
+  }
+}
+
+// Checkout & Order Confirmation
+.wood-checkout-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 3.2rem;
+  align-items: start;
+
+  @media (max-width: 860px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.wood-card {
+  background: var(--wood-ivory);
+  border: 1px solid var(--wood-beige);
+  border-radius: 18px;
+  padding: 2.6rem;
+}
+
+.wood-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.6rem;
+
+  @media (max-width: 640px) {
+    grid-template-columns: 1fr;
+  }
+
+  .wood-col-span-2 {
+    grid-column: span 2;
+
+    @media (max-width: 640px) {
+      grid-column: span 1;
+    }
+  }
+}
+
+.wood-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+
+  label {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--wood-bark);
+  }
+
+  input,
+  textarea,
+  select {
+    padding: 1.1rem 1.3rem;
+    border-radius: 10px;
+    border: 1px solid var(--wood-beige);
+    background: #fff;
+    font-size: 1.45rem;
+    color: var(--wood-espresso);
+
+    &:focus {
+      outline: none;
+      border-color: var(--wood-terracotta);
+    }
+  }
+
+  .wood-error {
+    font-size: 1.25rem;
+    color: #b94a3e;
+  }
+}
+
+// Editorial Info Pages
+.wood-prose {
+  max-width: 82rem;
+  margin: 0 auto;
+  background: var(--wood-ivory);
+  border: 1px solid var(--wood-beige);
+  border-radius: 20px;
+  padding: 4rem;
+
+  @media (max-width: 640px) {
+    padding: 2.4rem;
+  }
+
+  h1 {
+    font-size: 4rem;
+    margin-top: 0;
+  }
+
+  h2 {
+    font-size: 2.6rem;
+    margin-top: 3rem;
+  }
+
+  p, li {
+    font-size: 1.55rem;
+    line-height: 1.75;
+    color: #5c493c;
+  }
+}
+
+// Admin Dashboard Styles
+.wood-admin-shell {
+  min-height: 100vh;
+  background: #f5efe6;
+}
+
+.wood-admin-topbar {
+  background: var(--wood-espresso);
+  color: #fffdf9;
+  padding: 1.4rem 2.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.6rem;
+  flex-wrap: wrap;
+
+  a {
+    color: #f3ece1;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1.4rem;
+
+    &.is-active {
+      color: #fff;
+      text-decoration: underline;
+      text-underline-offset: 6px;
+    }
+  }
+}
+
+.wood-admin-main {
+  max-width: 128rem;
+  margin: 0 auto;
+  padding: 3rem 2.4rem 6rem;
+}
+
+.wood-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(21rem, 1fr));
+  gap: 1.8rem;
+  margin-bottom: 3rem;
+}
+
+.wood-stat-card {
+  background: var(--wood-ivory);
+  border: 1px solid var(--wood-beige);
+  border-radius: 16px;
+  padding: 2rem;
+
+  .wood-stat-label {
+    font-size: 1.25rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #877567;
+    font-weight: 700;
+  }
+
+  .wood-stat-value {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 3.4rem;
+    font-weight: 700;
+    color: var(--wood-espresso);
+    margin-top: 0.4rem;
+  }
+}
+
+.wood-table-wrap {
+  background: var(--wood-ivory);
+  border: 1px solid var(--wood-beige);
+  border-radius: 16px;
+  overflow-x: auto;
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 1.4rem;
+
+    th, td {
+      padding: 1.3rem 1.6rem;
+      text-align: left;
+      border-bottom: 1px solid rgba(228, 215, 197, 0.7);
+    }
+
+    th {
+      font-size: 1.2rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--wood-bark);
+      background: #fbf7f0;
+    }
+  }
+}
+
+.wood-status-badge {
+  display: inline-block;
+  padding: 0.35rem 1rem;
+  border-radius: 999px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  background: var(--wood-sand);
+  color: var(--wood-bark);
+
+  &.status-CONFIRMED,
+  &.status-PAID,
+  &.status-DELIVERED {
+    background: #e4efe0;
+    color: #38582c;
+  }
+
+  &.status-PENDING_CONFIRMATION,
+  &.status-UNPAID {
+    background: #f9eed8;
+    color: #8a5b14;
+  }
+
+  &.status-CANCELLED,
+  &.status-REFUNDED {
+    background: #f8e2df;
+    color: #8f2d23;
+  }
+}
+
+// Footer
+.footer {
+  background: #f3ece1;
+  border-top: 1px solid var(--wood-beige);
+  padding: 4.4rem 3rem 3rem;
+  margin-top: 6rem;
+}
+
+.wood-footer-grid {
+  max-width: 120rem;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  gap: 3rem;
+
+  @media (max-width: 820px) {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  @media (max-width: 520px) {
+    grid-template-columns: 1fr;
+  }
+
+  h4 {
+    font-size: 1.4rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--wood-bark);
+    margin: 0 0 1.2rem;
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    li {
+      margin-bottom: 0.8rem;
+      font-size: 1.4rem;
+
+      a {
+        color: #5c493c;
+        text-decoration: none;
+
+        &:hover {
+          color: var(--wood-terracotta);
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" fill="none">
+  <rect width="640" height="480" rx="24" fill="#FBF7F0"/>
+  <ellipse cx="320" cy="382" rx="190" ry="20" fill="#E8DCCB"/>
+  <rect x="160" y="290" width="90" height="80" rx="8" fill="#D6B48E" stroke="#7A4E32" stroke-width="4"/>
+  <rect x="260" y="290" width="120" height="80" rx="8" fill="#C69C72" stroke="#7A4E32" stroke-width="4"/>
+  <rect x="390" y="290" width="90" height="80" rx="8" fill="#E3C7A6" stroke="#7A4E32" stroke-width="4"/>
+  <rect x="200" y="210" width="80" height="80" rx="8" fill="#E3C7A6" stroke="#7A4E32" stroke-width="4"/>
+  <rect x="355" y="210" width="80" height="80" rx="8" fill="#D6B48E" stroke="#7A4E32" stroke-width="4"/>
+  <polygon points="240,130 285,210 195,210" fill="#B86B43" stroke="#7A4E32" stroke-width="4"/>
+  <polygon points="395,130 440,210 350,210" fill="#7A8F6A" stroke="#4D5F42" stroke-width="4"/>
+</svg>

@@ -1,8 +1,8 @@
+import { fetchProducts } from '@/services/api';
 import { useDidMount } from '@/hooks';
 import { useEffect, useState } from 'react';
-import firebase from '@/services/firebase';
 
-const useFeaturedProducts = (itemsCount) => {
+const useFeaturedProducts = (itemsCount = 6) => {
   const [featuredProducts, setFeaturedProducts] = useState([]);
   const [isLoading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -12,31 +12,15 @@ const useFeaturedProducts = (itemsCount) => {
     try {
       setLoading(true);
       setError('');
-
-      const docs = await firebase.getFeaturedProducts(itemsCount);
-
-      if (docs.empty) {
-        if (didMount) {
-          setError('No featured products found.');
-          setLoading(false);
-        }
-      } else {
-        const items = [];
-
-        docs.forEach((snap) => {
-          const data = snap.data();
-          items.push({ id: snap.ref.id, ...data });
-        });
-
-        if (didMount) {
-          setFeaturedProducts(items);
-          setLoading(false);
-        }
+      const res = await fetchProducts({ featured: 'true', limit: itemsCount });
+      if (didMount) {
+        setFeaturedProducts(res.products || []);
+        setLoading(false);
       }
     } catch (e) {
       if (didMount) {
-        setError('Failed to fetch featured products');
         setLoading(false);
+        setError(e?.message || 'Failed to load featured wooden toys.');
       }
     }
   };
@@ -48,7 +32,10 @@ const useFeaturedProducts = (itemsCount) => {
   }, []);
 
   return {
-    featuredProducts, fetchFeaturedProducts, isLoading, error
+    featuredProducts,
+    fetchFeaturedProducts,
+    isLoading,
+    error
   };
 };
 

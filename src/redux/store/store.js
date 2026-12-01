@@ -1,6 +1,7 @@
 import {
   applyMiddleware,
-  compose, createStore
+  compose,
+  createStore
 } from 'redux';
 import { persistCombineReducers, persistStore } from 'redux-persist';
 import storage from 'redux-persist/lib/storage';
@@ -9,17 +10,17 @@ import rootReducer from '../reducers';
 import rootSaga from '../sagas/rootSaga';
 
 const sagaMiddleware = createSagaMiddleware();
-const composeEnhancer = window.__REDUX_DEVTOOLS_EXTENSION_COMPOSE__ || compose;
+const composeEnhancer = (typeof window !== 'undefined' && window.__REDUX_DEVTOOLS_EXTENSION_COMPOSE__) || compose;
 
-const authPersistConfig = {
-  key: 'root',
+const persistConfig = {
+  key: 'udhaya-toys-v2',
   storage,
-  whitelist: ['auth', 'profile', 'basket', 'checkout']
+  whitelist: ['basket']
 };
 
 export default () => {
   const store = createStore(
-    persistCombineReducers(authPersistConfig, rootReducer),
+    persistCombineReducers(persistConfig, rootReducer),
     composeEnhancer(applyMiddleware(sagaMiddleware))
   );
   const persistor = persistStore(store);

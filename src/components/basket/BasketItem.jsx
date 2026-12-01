@@ -24,40 +24,38 @@ const BasketItem = ({ product }) => {
           />
         </div>
         <div className="basket-item-details">
-          <Link to={`/product/${product.id}`} onClick={() => document.body.classList.remove('is-basket-open')}>
+          <Link
+            to={`/product/${product.slug}`}
+            onClick={() => document.body.classList.remove('is-basket-open')}
+          >
             <h4 className="underline basket-item-name">
               {product.name}
             </h4>
           </Link>
           <div className="basket-item-specs">
             <div>
-              <span className="spec-title">Quantity</span>
+              <span className="spec-title">Qty</span>
               <h5 className="my-0">{product.quantity}</h5>
             </div>
-            <div>
-              <span className="spec-title">Size</span>
-              <h5 className="my-0">
-                {product.selectedSize}
-                {' '}
-                mm
-              </h5>
-            </div>
-            <div>
-              <span className="spec-title">Color</span>
-              <div style={{
-                backgroundColor: product.selectedColor || product.availableColors[0],
-                width: '15px',
-                height: '15px',
-                borderRadius: '50%'
-              }}
-              />
-            </div>
+            {product.sku && (
+              <div>
+                <span className="spec-title">SKU</span>
+                <h5 className="my-0">{product.sku}</h5>
+              </div>
+            )}
+            {product.ageLabel && (
+              <div>
+                <span className="spec-title">Age</span>
+                <h5 className="my-0">{product.ageLabel}</h5>
+              </div>
+            )}
           </div>
         </div>
         <div className="basket-item-price">
-          <h4 className="my-0">{displayMoney(product.price * product.quantity)}</h4>
+          <h4 className="my-0">{displayMoney((product.pricePaise || 0) * (product.quantity || 1))}</h4>
         </div>
         <button
+          aria-label={`Remove ${product.name}`}
           className="basket-item-remove button button-border button-border-gray button-small"
           onClick={onRemoveFromBasket}
           type="button"
@@ -71,23 +69,15 @@ const BasketItem = ({ product }) => {
 
 BasketItem.propTypes = {
   product: PropType.shape({
-    id: PropType.string,
-    name: PropType.string,
-    brand: PropType.string,
-    price: PropType.number,
-    quantity: PropType.number,
-    maxQuantity: PropType.number,
-    description: PropType.string,
-    keywords: PropType.arrayOf(PropType.string),
-    selectedSize: PropType.string,
-    selectedColor: PropType.string,
-    imageCollection: PropType.arrayOf(PropType.string),
-    sizes: PropType.arrayOf(PropType.number),
-    image: PropType.string,
-    imageUrl: PropType.string,
-    isFeatured: PropType.bool,
-    isRecommended: PropType.bool,
-    availableColors: PropType.arrayOf(PropType.string)
+    id: PropType.number.isRequired,
+    slug: PropType.string,
+    sku: PropType.string,
+    name: PropType.string.isRequired,
+    pricePaise: PropType.number.isRequired,
+    quantity: PropType.number.isRequired,
+    stockQuantity: PropType.number,
+    ageLabel: PropType.string,
+    image: PropType.string
   }).isRequired
 };
 

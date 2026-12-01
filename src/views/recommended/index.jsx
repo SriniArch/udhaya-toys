@@ -1,11 +1,12 @@
 import { MessageDisplay } from '@/components/common';
 import { ProductShowcaseGrid } from '@/components/product';
 import { useDocumentTitle, useRecommendedProducts, useScrollTop } from '@/hooks';
-import bannerImg from '@/images/banner-girl-1.png';
 import React from 'react';
 
 const RecommendedProducts = () => {
-  useDocumentTitle('Recommended Products | Salinaka');
+  useDocumentTitle('Recommended Wooden Toys | Udhaya Wooden Toys', {
+    description: 'Parent-favourite Montessori and open-ended wooden toys recommended for Indian homes.'
+  });
   useScrollTop();
 
   const {
@@ -13,35 +14,25 @@ const RecommendedProducts = () => {
     fetchRecommendedProducts,
     isLoading,
     error
-  } = useRecommendedProducts();
+  } = useRecommendedProducts(24);
 
   return (
     <main className="content">
-      <div className="featured">
-        <div className="banner">
-          <div className="banner-desc">
-            <h1>Recommended Products</h1>
-          </div>
-          <div className="banner-img">
-            <img src={bannerImg} alt="" />
-          </div>
-        </div>
-        <div className="display">
-          <div className="product-display-grid">
-            {(error && !isLoading) ? (
-              <MessageDisplay
-                message={error}
-                action={fetchRecommendedProducts}
-                buttonLabel="Try Again"
-              />
-            ) : (
-              <ProductShowcaseGrid
-                products={recommendedProducts}
-                skeletonCount={6}
-              />
-            )}
-          </div>
-        </div>
+      <div style={{ maxWidth: '124rem', margin: '0 auto', padding: '0 2.4rem' }}>
+        <h1 style={{ fontSize: '4rem', margin: '0 0 0.8rem' }}>Parent Favourites</h1>
+        <p style={{ fontSize: '1.5rem', color: '#6d594b', marginBottom: '3rem' }}>
+          Most-loved wooden toys chosen by parents and Montessori educators.
+        </p>
+
+        {error && !isLoading ? (
+          <MessageDisplay
+            message={error}
+            action={fetchRecommendedProducts}
+            buttonLabel="Try Again"
+          />
+        ) : (
+          <ProductShowcaseGrid products={recommendedProducts} skeletonCount={6} />
+        )}
       </div>
     </main>
   );

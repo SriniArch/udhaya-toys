@@ -5,12 +5,7 @@ import { createBrowserHistory } from 'history';
 import React from 'react';
 import { Route, Router, Switch } from 'react-router-dom';
 import * as view from '@/views';
-import AdminRoute from './AdminRoute';
-import ClientRoute from './ClientRoute';
-import PublicRoute from './PublicRoute';
 
-// Revert back to history v4.10.0 because
-// v5.0 breaks navigation
 export const history = createBrowserHistory();
 
 const AppRouter = () => (
@@ -19,88 +14,27 @@ const AppRouter = () => (
       <Navigation />
       <Basket />
       <Switch>
-        <Route
-          component={view.Search}
-          exact
-          path={ROUTES.SEARCH}
-        />
-        <Route
-          component={view.Home}
-          exact
-          path={ROUTES.HOME}
-        />
-        <Route
-          component={view.Shop}
-          exact
-          path={ROUTES.SHOP}
-        />
-        <Route
-          component={view.FeaturedProducts}
-          exact
-          path={ROUTES.FEATURED_PRODUCTS}
-        />
-        <Route
-          component={view.RecommendedProducts}
-          exact
-          path={ROUTES.RECOMMENDED_PRODUCTS}
-        />
-        <PublicRoute
-          component={view.SignUp}
-          path={ROUTES.SIGNUP}
-        />
-        <PublicRoute
-          component={view.SignIn}
-          exact
-          path={ROUTES.SIGNIN}
-        />
-        <PublicRoute
-          component={view.ForgotPassword}
-          path={ROUTES.FORGOT_PASSWORD}
-        />
-        <Route
-          component={view.ViewProduct}
-          path={ROUTES.VIEW_PRODUCT}
-        />
-        <ClientRoute
-          component={view.UserAccount}
-          exact
-          path={ROUTES.ACCOUNT}
-        />
-        <ClientRoute
-          component={view.EditAccount}
-          exact
-          path={ROUTES.ACCOUNT_EDIT}
-        />
-        <ClientRoute
-          component={view.CheckOutStep1}
-          path={ROUTES.CHECKOUT_STEP_1}
-        />
-        <ClientRoute
-          component={view.CheckOutStep2}
-          path={ROUTES.CHECKOUT_STEP_2}
-        />
-        <ClientRoute
-          component={view.CheckOutStep3}
-          path={ROUTES.CHECKOUT_STEP_3}
-        />
-        <AdminRoute
-          component={view.Dashboard}
-          exact
-          path={ROUTES.ADMIN_DASHBOARD}
-        />
-        <AdminRoute
-          component={view.Products}
-          path={ROUTES.ADMIN_PRODUCTS}
-        />
-        <AdminRoute
-          component={view.AddProduct}
-          path={ROUTES.ADD_PRODUCT}
-        />
-        <AdminRoute
-          component={view.EditProduct}
-          path={`${ROUTES.EDIT_PRODUCT}/:id`}
-        />
-        <PublicRoute component={view.PageNotFound} />
+        <Route component={view.Home} exact path={ROUTES.HOME} />
+        <Route component={view.Shop} exact path={ROUTES.SHOP} />
+        <Route component={view.FeaturedProducts} exact path={ROUTES.FEATURED_PRODUCTS} />
+        <Route component={view.RecommendedProducts} exact path={ROUTES.RECOMMENDED_PRODUCTS} />
+        <Route component={view.Search} path={ROUTES.SEARCH} />
+        <Route component={view.ViewProduct} path={ROUTES.VIEW_PRODUCT} />
+        <Route component={view.Checkout} exact path={ROUTES.CHECKOUT} />
+        <Route component={view.OrderTrack} exact path={ROUTES.ORDER_TRACK} />
+        <Route component={view.AboutPage} exact path={ROUTES.ABOUT} />
+        <Route component={view.ContactPage} exact path={ROUTES.CONTACT} />
+        <Route component={view.ShippingReturnsPage} exact path={ROUTES.SHIPPING_RETURNS} />
+
+        <Route component={view.AdminLogin} exact path={ROUTES.ADMIN_LOGIN} />
+        <Route component={view.Dashboard} exact path={ROUTES.ADMIN_DASHBOARD} />
+        <Route component={view.AdminOrders} exact path={ROUTES.ADMIN_ORDERS} />
+        <Route component={view.AdminProducts} exact path={ROUTES.ADMIN_PRODUCTS} />
+        <Route component={view.AdminProductEditor} exact path={ROUTES.ADD_PRODUCT} />
+        <Route component={view.AdminProductEditor} exact path={ROUTES.EDIT_PRODUCT} />
+        <Route component={view.AdminSettings} exact path={ROUTES.ADMIN_SETTINGS} />
+
+        <Route component={view.PageNotFound} />
       </Switch>
       <Footer />
     </>

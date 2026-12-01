@@ -1,0 +1,1 @@
+INSERT INTO admin_users (email, name, password_hash, role, is_active) VALUES ('admin@udhayatoys.in', 'Udhaya Admin', 'pbkdf2_sha256$100000$30c571e1ffa169e1389addd59cbf2226$10bf374ccf3f58570fb873622331c57a09a74507ada62e2540d26f09972a81ba', 'ADMIN', 1) ON CONFLICT(email) DO UPDATE SET name = excluded.name, password_hash = excluded.password_hash, is_active = 1;

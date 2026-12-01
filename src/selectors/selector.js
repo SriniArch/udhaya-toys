@@ -1,60 +1,66 @@
-/* eslint-disable no-plusplus */
-/* eslint-disable no-else-return */
 export const selectFilter = (products, filter) => {
   if (!products || products.length === 0) return [];
 
-  const keyword = filter.keyword.toLowerCase();
+  const keyword = (filter.keyword || '').trim().toLowerCase();
+  const category = (filter.category || '').trim().toLowerCase();
+  const ageGroup = filter.ageGroup || '';
 
   return products.filter((product) => {
+    const price = product.pricePaise || 0;
     const isInRange = filter.maxPrice
-      ? (product.price >= filter.minPrice && product.price <= filter.maxPrice)
-      : true;
-    const matchKeyword = product.keywords ? product.keywords.includes(keyword) : true;
-    // const matchName = product.name ? product.name.toLowerCase().includes(keyword) : true;
-    const matchDescription = product.description
-      ? product.description.toLowerCase().includes(keyword)
-      : true;
-    const matchBrand = product.brand ? product.brand.toLowerCase().includes(filter.brand) : true;
+      ? (price >= (filter.minPrice || 0) && price <= filter.maxPrice)
+      : (filter.minPrice ? price >= filter.minPrice : true);
 
-    return ((matchKeyword || matchDescription) && matchBrand && isInRange);
-  }).sort((a, b) => {
-    if (filter.sortBy === 'name-desc') {
-      return a.name < b.name ? 1 : -1;
-    } else if (filter.sortBy === 'name-asc') {
-      return a.name > b.name ? 1 : -1;
-    } else if (filter.sortBy === 'price-desc') {
-      return a.price < b.price ? 1 : -1;
+    const matchKeyword = !keyword
+      || (product.name && product.name.toLowerCase().includes(keyword))
+      || (product.shortDescription && product.shortDescription.toLowerCase().includes(keyword))
+      || (product.description && product.description.toLowerCase().includes(keyword))
+      || (product.sku && product.sku.toLowerCase().includes(keyword))
+      || (product.categoryName && product.categoryName.toLowerCase().includes(keyword));
+
+    const matchCategory = !category
+      || (product.categorySlug && product.categorySlug.toLowerCase() === category)
+      || (product.categoryName && product.categoryName.toLowerCase() === category);
+
+    const matchStock = !filter.inStockOnly || product.stockQuantity > 0;
+
+    let matchAge = true;
+    if (ageGroup === '0-18m') {
+      matchAge = product.ageMinMonths !== null && product.ageMinMonths <= 18;
+    } else if (ageGroup === '1-3y') {
+      matchAge = (product.ageMinMonths === null || product.ageMinMonths <= 36)
+        && (product.ageMaxMonths === null || product.ageMaxMonths >= 12);
+    } else if (ageGroup === '3-6y') {
+      matchAge = (product.ageMinMonths === null || product.ageMinMonths <= 72)
+        && (product.ageMaxMonths === null || product.ageMaxMonths >= 36);
+    } else if (ageGroup === '6y+') {
+      matchAge = product.ageMaxMonths === null || product.ageMaxMonths >= 72;
     }
 
-    return a.price > b.price ? 1 : -1;
+    return matchKeyword && matchCategory && isInRange && matchStock && matchAge;
+  }).sort((a, b) => {
+    if (filter.sortBy === 'name-desc') {
+      return b.name.localeCompare(a.name);
+    }
+    if (filter.sortBy === 'name-asc') {
+      return a.name.localeCompare(b.name);
+    }
+    if (filter.sortBy === 'price-desc') {
+      return (b.pricePaise || 0) - (a.pricePaise || 0);
+    }
+    if (filter.sortBy === 'price-asc') {
+      return (a.pricePaise || 0) - (b.pricePaise || 0);
+    }
+    return (b.isFeatured ? 1 : 0) - (a.isFeatured ? 1 : 0);
   });
 };
 
-// Select product with highest price
 export const selectMax = (products) => {
   if (!products || products.length === 0) return 0;
-
-  let high = products[0];
-
-  for (let i = 0; i < products.length; i++) {
-    if (products[i].price > high.price) {
-      high = products[i];
-    }
-  }
-
-  return Math.floor(high.price);
+  return Math.max(...products.map((p) => p.pricePaise || 0));
 };
 
-// Select product with lowest price
 export const selectMin = (products) => {
   if (!products || products.length === 0) return 0;
-  let low = products[0];
-
-  for (let i = 0; i < products.length; i++) {
-    if (products[i].price < low.price) {
-      low = products[i];
-    }
-  }
-
-  return Math.floor(low.price);
+  return Math.min(...products.map((p) => p.pricePaise || 0));
 };

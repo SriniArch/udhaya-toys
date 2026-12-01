@@ -1,11 +1,12 @@
 import { MessageDisplay } from '@/components/common';
 import { ProductShowcaseGrid } from '@/components/product';
 import { useDocumentTitle, useFeaturedProducts, useScrollTop } from '@/hooks';
-import bannerImg from '@/images/banner-guy.png';
 import React from 'react';
 
 const FeaturedProducts = () => {
-  useDocumentTitle('Featured Products | Salinaka');
+  useDocumentTitle('Featured Wooden Toys | Udhaya Wooden Toys', {
+    description: 'Explore our curated featured collection of handcrafted wooden toys and Montessori learning sets.'
+  });
   useScrollTop();
 
   const {
@@ -13,35 +14,25 @@ const FeaturedProducts = () => {
     fetchFeaturedProducts,
     isLoading,
     error
-  } = useFeaturedProducts();
+  } = useFeaturedProducts(24);
 
   return (
     <main className="content">
-      <div className="featured">
-        <div className="banner">
-          <div className="banner-desc">
-            <h1>Featured Products</h1>
-          </div>
-          <div className="banner-img">
-            <img src={bannerImg} alt="" />
-          </div>
-        </div>
-        <div className="display">
-          <div className="product-display-grid">
-            {(error && !isLoading) ? (
-              <MessageDisplay
-                message={error}
-                action={fetchFeaturedProducts}
-                buttonLabel="Try Again"
-              />
-            ) : (
-              <ProductShowcaseGrid
-                products={featuredProducts}
-                skeletonCount={6}
-              />
-            )}
-          </div>
-        </div>
+      <div style={{ maxWidth: '124rem', margin: '0 auto', padding: '0 2.4rem' }}>
+        <h1 style={{ fontSize: '4rem', margin: '0 0 0.8rem' }}>Featured Wooden Toys</h1>
+        <p style={{ fontSize: '1.5rem', color: '#6d594b', marginBottom: '3rem' }}>
+          Handpicked favourites crafted from seasoned neem, beech, and ivory wood.
+        </p>
+
+        {error && !isLoading ? (
+          <MessageDisplay
+            message={error}
+            action={fetchFeaturedProducts}
+            buttonLabel="Try Again"
+          />
+        ) : (
+          <ProductShowcaseGrid products={featuredProducts} skeletonCount={6} />
+        )}
       </div>
     </main>
   );

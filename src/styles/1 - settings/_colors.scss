@@ -1,49 +1,51 @@
-// 
-// COLORS ---------
-// 
+// Warm Ivory & Natural Wood Palette
 
 :root {
-  --nav-bg: #f8f8f8;
-  --nav-bg-scrolled: #fff; 
-  --nav-bg-shadow: 0 5px 10px rgba(0, 0, 0, .02);
+  --nav-bg: rgba(250, 246, 240, 0.94);
+  --nav-bg-scrolled: #fffdf9;
+  --nav-bg-shadow: 0 8px 24px rgba(59, 40, 27, 0.06);
+
+  --wood-cream: #faf6f0;
+  --wood-ivory: #fffdf9;
+  --wood-sand: #f3ece1;
+  --wood-beige: #e7dbc9;
+  --wood-tan: #c8a986;
+  --wood-bark: #6e4b32;
+  --wood-espresso: #3b281b;
+  --wood-terracotta: #b86b43;
+  --wood-sage: #6f8562;
+  --wood-ochre: #c99346;
 }
 
-$nav-bg: #f8f8f8;
-$nav-bg-scrolled: #fff;
+$nav-bg: #faf6f0;
+$nav-bg-scrolled: #fffdf9;
 
-$background-color: #f9f9f9;
-$background-color-01: #f2f2f2;
+$background-color: #faf6f0;
+$background-color-01: #f3ece1;
 
-// Paragraphs
-$paragraph-color: #4a4a4a; // base
+$paragraph-color: #5c493c;
+$heading-color: #3b281b;
 
-// Heading
-$heading-color: #1a1a1a;
+$border-color: #e4d7c5;
+$border-color-focus: #b86b43;
 
-// Border 
-$border-color: #e1e1e1;
-$border-color-focus: #c5c5c5;
+$white: #fffdf9;
+$black: #2b1d14;
+$off-black: #3b281b;
+$off-white: #f3ece1;
+$red: #b94a3e;
+$green: #557148;
+$yellow: #c99346;
+$gray-01: #4d3b2f;
+$gray-10: #877567;
+$gray-20: #bba998;
 
-// General
-$white: #fff;
-$black: #000;
-$off-black: #303030;
-$off-white: #f0f0f0;
-$red: rgba(247, 45, 45, 0.986);
-$green: rgb(59, 150, 32);
-$yellow: rgb(228, 165, 31);
-$gray-01: #3a3a3a;
-$gray-10: #818181;
-$gray-20: #b6b6b6;
+$button-color: #3b281b;
+$button-hover: #5a3e2b;
 
-// Buttons
-$button-color: #101010;
-$button-hover: lighten($button-color, 10%);
-
-// Social
 $color-facebook: #0078ff;
-$color-facebook-hover: darken($color-facebook, 5%);
+$color-facebook-hover: #0066d6;
 $color-github: #24292e;
-$color-github-hover: lighten($color-github, 5%);
+$color-github-hover: #363d44;
 
-$color-success: #000;
+$color-success: #557148;

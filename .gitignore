@@ -7,3 +7,4 @@ node_modules/
 dist/
 package-lock.json
 debug.log
+wrangler.toml

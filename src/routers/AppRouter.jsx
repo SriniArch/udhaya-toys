@@ -1,5 +1,5 @@
 import { Basket } from '@/components/basket';
-import { Footer, Navigation } from '@/components/common';
+import { Footer, MaintenanceBanner, Navigation } from '@/components/common';
 import * as ROUTES from '@/constants/routes';
 import { createBrowserHistory } from 'history';
 import React from 'react';
@@ -12,6 +12,7 @@ const AppRouter = () => (
   <Router history={history}>
     <>
       <Navigation />
+      <MaintenanceBanner />
       <Basket />
       <Switch>
         <Route component={view.Home} exact path={ROUTES.HOME} />

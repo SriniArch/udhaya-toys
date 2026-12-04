@@ -11,7 +11,7 @@ not_found_handling = "single-page-application"
 [[d1_databases]]
 binding = "DB"
 database_name = "wooden-toys"
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "61696ec6-4ab5-4b48-a1ec-9337689da103"
 migrations_dir = "migrations"
 
 [[r2_buckets]]

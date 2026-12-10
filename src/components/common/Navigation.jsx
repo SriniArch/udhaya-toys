@@ -58,7 +58,7 @@ const Navigation = () => {
       <div className="logo">
         <Link to={ROUTE.HOME} className="brand-wordmark">
           <span className="brand-badge">
-            <img src="/assets/toys/rainbow-arch.svg" alt="" />
+            <img src="/assets/logo.jpg" alt="Udhaya Toys logo" />
           </span>
           <span>Udhaya Toys</span>
         </Link>

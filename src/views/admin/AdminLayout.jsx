@@ -59,8 +59,11 @@ const AdminLayout = ({ children }) => {
     <div className="wood-admin-shell">
       <header className="wood-admin-topbar">
         <div style={{ display: 'flex', alignItems: 'center', gap: '2.4rem', flexWrap: 'wrap' }}>
-          <Link to={ADMIN_DASHBOARD} style={{ fontFamily: 'Cormorant Garamond, serif', fontSize: '2.2rem', fontWeight: 700 }}>
-            Udhaya Toys Admin
+          <Link to={ADMIN_DASHBOARD} style={{ display: 'inline-flex', alignItems: 'center', gap: '1rem', fontFamily: 'Cormorant Garamond, serif', fontSize: '2.2rem', fontWeight: 700 }}>
+            <span className="brand-badge" style={{ width: '3.2rem', height: '3.2rem' }}>
+              <img src="/assets/logo.jpg" alt="Udhaya Toys logo" />
+            </span>
+            <span>Udhaya Toys Admin</span>
           </Link>
           <nav style={{ display: 'flex', gap: '1.8rem', flexWrap: 'wrap' }}>
             <NavLink activeClassName="is-active" to={ADMIN_DASHBOARD}>Dashboard</NavLink>

@@ -161,7 +161,7 @@ CREATE TABLE IF NOT EXISTS store_settings (
   support_phone TEXT NOT NULL DEFAULT '+91 98765 43210',
   shipping_charge_paise INTEGER NOT NULL DEFAULT 9900 CHECK (shipping_charge_paise >= 0),
   free_shipping_threshold_paise INTEGER NOT NULL DEFAULT 149900 CHECK (free_shipping_threshold_paise >= 0),
-  store_address TEXT NOT NULL DEFAULT '42 Artisan Craft Lane, Channapatna, Karnataka 562160, India',
+  store_address TEXT NOT NULL DEFAULT 'Udhaya Toys, No.328.Rajakkamangalam Road, Chettikulam Nagercoil -629002.',
   updated_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 

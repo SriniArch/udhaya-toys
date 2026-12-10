@@ -13,7 +13,7 @@ const ContactPage = () => {
     whatsappNumber: '919876543210',
     contactEmail: 'hello@udhayatoys.in',
     supportPhone: '+91 98765 43210',
-    storeAddress: '42 Artisan Craft Lane, Channapatna, Karnataka 562160, India'
+    storeAddress: 'Udhaya Toys, No.328.Rajakkamangalam Road, Chettikulam Nagercoil -629002.'
   });
 
   useEffect(() => {

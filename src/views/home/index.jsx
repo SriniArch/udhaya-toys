@@ -43,9 +43,9 @@ const Home = () => {
 
   return (
     <main className="content">
-      <div className="home" style={{ maxWidth: '124rem', margin: '0 auto', padding: '0 2.4rem' }}>
+      <div className="home home-container">
         <section className="wood-hero">
-          <div>
+          <div className="wood-hero-content">
             <span className="wood-hero-eyebrow">Handcrafted in India · Child-Safe Finishes</span>
             <h1>
               Heirloom Wooden Toys for Curious Little Minds
@@ -57,7 +57,7 @@ const Home = () => {
             </p>
             <div className="wood-hero-actions">
               <Link to={SHOP} className="button button-earthy">
-                Explore All Toys &nbsp;
+                Explore All Toys
                 <ArrowRightOutlined />
               </Link>
               <Link to={ABOUT} className="button button-border button-border-gray">

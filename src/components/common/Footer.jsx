@@ -13,9 +13,12 @@ const Footer = () => {
     <footer className="footer">
       <div className="wood-footer-grid">
         <div>
-          <h3 className="serif-heading" style={{ fontSize: '2.6rem', margin: '0 0 1rem' }}>
-            Udhaya Wooden Toys
-          </h3>
+          <Link to={ROUTE.HOME} className="brand-wordmark" style={{ fontSize: '2.4rem', marginBottom: '1rem' }}>
+            <span className="brand-badge">
+              <img src="/assets/logo.jpg" alt="Udhaya Toys logo" />
+            </span>
+            <span>Udhaya Wooden Toys</span>
+          </Link>
           <p style={{ fontSize: '1.4rem', lineHeight: 1.65, color: '#5c493c', maxWidth: '34rem' }}>
             Handcrafted Montessori materials, wooden puzzles, and heirloom playthings made in India
             with seasoned hardwood and child-safe, non-toxic finishes.

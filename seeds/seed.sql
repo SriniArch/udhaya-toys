@@ -18,7 +18,7 @@ INSERT OR IGNORE INTO store_settings (
   '+91 98765 43210',
   9900,
   149900,
-  '42 Artisan Craft Lane, Channapatna, Karnataka 562160, India'
+  'Udhaya Toys, No.328.Rajakkamangalam Road, Chettikulam Nagercoil -629002.'
 );
 
 INSERT OR IGNORE INTO categories (id, slug, name, description, sort_order) VALUES

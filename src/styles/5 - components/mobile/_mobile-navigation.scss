@@ -3,18 +3,21 @@
   position: fixed;
   top: 0;
   left: 0;
-  // background: $background-color;
-  background: #fff;
+  background: var(--nav-bg);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(200, 169, 134, 0.25);
   z-index: map-get($z-index, 'navigation');
-  box-shadow: 0 5px 10px rgba(0, 0, 0, .1);
+  box-shadow: 0 5px 10px rgba(0, 0, 0, .06);
 }
 
 .mobile-navigation-main {
   width: 100%;
-  height: 50px;
+  height: 5.2rem;
   padding: 0 $s-size;
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
   position: relative;
   z-index: 1;
 }
@@ -22,15 +25,21 @@
 .mobile-navigation-sec {
   display: flex;
   align-items: center;
-  padding: 5px $s-size;
+  padding: 0.4rem $s-size 0.8rem;
+
+  .searchbar {
+    width: 100%;
+  }
 }
 
 .mobile-navigation-menu {
   height: 100%;
   display: flex;
   align-items: center;
+  gap: 0.4rem;
   margin: 0;
   padding: 0;
+  flex-shrink: 0;
 
   .user-nav {
     height: 100%;
@@ -43,20 +52,47 @@
 }
 
 .mobile-navigation-item {
-  // width: 50%;
   height: 100%;
   list-style: none;
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  // border: 1px solid $border-color;
+
+  .navigation-menu-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.6rem 0.8rem;
+    font-size: 1.2rem;
+    white-space: nowrap;
+
+    @media (max-width: 400px) {
+      padding: 0.5rem 0.55rem;
+      font-size: 1.1rem;
+    }
+  }
 }
 
 .mobile-navigation-logo {
-  flex-grow: 1;
-  padding-left: .5rem;
-  margin-right: $xl-size;
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+
+  .brand-wordmark {
+    font-size: 1.8rem;
+    gap: 0.7rem;
+
+    @media (max-width: 400px) {
+      font-size: 1.55rem;
+      gap: 0.5rem;
+    }
+  }
+
+  .brand-badge {
+    width: 2.8rem;
+    height: 2.8rem;
+  }
 }
 
 .mobile-navigation-search {

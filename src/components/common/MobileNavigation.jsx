@@ -11,12 +11,15 @@ const MobileNavigation = ({ basketLength, disabledPaths, pathname }) => (
   <nav className="mobile-navigation" aria-label="Mobile navigation">
     <div className="mobile-navigation-main">
       <div className="mobile-navigation-logo">
-        <Link to={HOME} className="brand-wordmark" style={{ fontSize: '2rem' }}>
+        <Link to={HOME} className="brand-wordmark">
+          <span className="brand-badge">
+            <img src="/assets/logo.jpg" alt="Udhaya Toys logo" />
+          </span>
           <span>Udhaya Toys</span>
         </Link>
       </div>
 
-      <ul className="mobile-navigation-menu" style={{ gap: '1.2rem' }}>
+      <ul className="mobile-navigation-menu">
         <li className="mobile-navigation-item">
           <Link className="navigation-menu-link" to={SHOP}>Shop</Link>
         </li>

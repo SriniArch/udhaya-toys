@@ -13,9 +13,9 @@ INSERT OR IGNORE INTO store_settings (
 ) VALUES (
   1,
   'Udhaya Wooden Toys',
-  '919876543210',
-  'hello@udhayatoys.in',
-  '+91 98765 43210',
+  '919994243899',
+  'udhayawoodentoys@gmail.com',
+  '+91 99942 43899',
   9900,
   149900,
   'Udhaya Toys, No.328.Rajakkamangalam Road, Chettikulam Nagercoil -629002.'

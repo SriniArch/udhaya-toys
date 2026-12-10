@@ -1,5 +1,6 @@
 import { errorResponse } from './lib/http.js';
 import { handleAdminRoutes } from './routes/admin.js';
+import { handleAuthRoutes } from './routes/auth.js';
 import { handlePublicRoutes } from './routes/public.js';
 
 function escapeXml(value) {
@@ -102,6 +103,11 @@ export default {
 
       if (pathname.startsWith('/media/')) {
         return await handleMedia(env, pathname);
+      }
+
+      if (pathname === '/api/admin/auth/google' || pathname === '/auth/google' || pathname === '/auth/google/callback') {
+        const res = await handleAuthRoutes(request, env, url);
+        if (res) return res;
       }
 
       if (pathname.startsWith('/api/admin/')) {

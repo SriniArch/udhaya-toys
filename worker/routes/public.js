@@ -120,9 +120,9 @@ export async function handlePublicRoutes(request, env, url) {
     return json({
       settings: {
         storeName: settings?.store_name || 'Udhaya Wooden Toys',
-        whatsappNumber: settings?.whatsapp_number || '919876543210',
-        contactEmail: settings?.contact_email || 'hello@udhayatoys.in',
-        supportPhone: settings?.support_phone || '+91 98765 43210',
+        whatsappNumber: settings?.whatsapp_number || '919994243899',
+        contactEmail: settings?.contact_email || 'udhayawoodentoys@gmail.com',
+        supportPhone: settings?.support_phone || '+91 99942 43899',
         shippingChargePaise: settings?.shipping_charge_paise ?? 9900,
         freeShippingThresholdPaise: settings?.free_shipping_threshold_paise ?? 149900,
         storeAddress: settings?.store_address || ''
@@ -183,7 +183,7 @@ export async function handlePublicRoutes(request, env, url) {
           shippingPaise: existingOrder.shipping_paise,
           totalPaise: existingOrder.total_paise,
           whatsappMessage: message,
-          whatsappUrl: buildWhatsAppUrl(settings?.whatsapp_number || '919876543210', message),
+          whatsappUrl: buildWhatsAppUrl(settings?.whatsapp_number || '919994243899', message),
           items: (existingItems.results || []).map((i) => ({
             productId: i.product_id,
             sku: i.sku,
@@ -351,7 +351,7 @@ export async function handlePublicRoutes(request, env, url) {
       shippingPaise,
       totalPaise,
       whatsappMessage,
-      whatsappUrl: buildWhatsAppUrl(settings?.whatsapp_number || '919876543210', whatsappMessage),
+      whatsappUrl: buildWhatsAppUrl(settings?.whatsapp_number || '919994243899', whatsappMessage),
       items: resolvedItems
     }, 201);
   }

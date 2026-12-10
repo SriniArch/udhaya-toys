@@ -10,9 +10,9 @@ const ContactPage = () => {
 
   const [settings, setSettings] = useState({
     storeName: 'Udhaya Wooden Toys',
-    whatsappNumber: '919876543210',
-    contactEmail: 'hello@udhayatoys.in',
-    supportPhone: '+91 98765 43210',
+    whatsappNumber: '919994243899',
+    contactEmail: 'udhayawoodentoys@gmail.com',
+    supportPhone: '+91 99942 43899',
     storeAddress: 'Udhaya Toys, No.328.Rajakkamangalam Road, Chettikulam Nagercoil -629002.'
   });
 

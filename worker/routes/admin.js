@@ -1,15 +1,11 @@
 import {
   generateRandomToken,
-  signSessionToken,
-  verifyPassword,
   verifySessionToken
 } from '../lib/crypto.js';
 import {
   buildCookie,
-  checkRateLimit,
   CSRF_COOKIE_NAME,
   errorResponse,
-  getClientIp,
   isHttpsRequest,
   json,
   parseCookies,
@@ -105,93 +101,7 @@ export async function handleAdminRoutes(request, env, url) {
   const { pathname, searchParams } = url;
   const method = request.method.toUpperCase();
 
-  // POST /api/admin/login
-  if (method === 'POST' && pathname === '/api/admin/login') {
-    if (!env.ADMIN_SESSION_SECRET || env.ADMIN_SESSION_SECRET.length < 16) {
-      return errorResponse('ADMIN_SESSION_SECRET is not configured on the Worker.', 500, 'CONFIG_ERROR');
-    }
-
-    const ip = getClientIp(request);
-    const rl = await checkRateLimit(env.DB, `admin_login:${ip}`, 10, 900);
-    if (!rl.allowed) {
-      return errorResponse(
-        'Too many login attempts. Please try again in 15 minutes.',
-        429,
-        'RATE_LIMITED'
-      );
-    }
-
-    let body;
-    try {
-      body = await request.json();
-    } catch {
-      return errorResponse('Invalid JSON payload', 400, 'INVALID_JSON');
-    }
-
-    const email = sanitizeText(body?.email || '', 150).toLowerCase();
-    const password = typeof body?.password === 'string' ? body.password : '';
-    if (!email || !password) {
-      return errorResponse('Email and password are required.', 400, 'VALIDATION_ERROR');
-    }
-
-    const admin = await env.DB
-      .prepare('SELECT id, email, name, password_hash, role, is_active FROM admin_users WHERE LOWER(email) = ?')
-      .bind(email)
-      .first();
-
-    const valid = admin && admin.is_active && admin.role === 'ADMIN'
-      ? await verifyPassword(password, admin.password_hash)
-      : false;
-
-    if (!valid) {
-      return errorResponse('Invalid email or password.', 401, 'INVALID_CREDENTIALS');
-    }
-
-    await env.DB
-      .prepare("UPDATE admin_users SET last_login_at = datetime('now') WHERE id = ?")
-      .bind(admin.id)
-      .run();
-
-    const token = await signSessionToken(
-      { sub: admin.id, email: admin.email, role: admin.role },
-      env.ADMIN_SESSION_SECRET,
-      60 * 60 * 12
-    );
-    const csrfToken = generateRandomToken(24);
-    const secure = isHttpsRequest(request);
-
-    const headers = new Headers({
-      'Content-Type': 'application/json; charset=utf-8',
-      'Cache-Control': 'no-store'
-    });
-    headers.append('Set-Cookie', buildCookie(SESSION_COOKIE_NAME, token, {
-      httpOnly: true,
-      secure,
-      sameSite: 'Lax',
-      maxAge: 60 * 60 * 12
-    }));
-    headers.append('Set-Cookie', buildCookie(CSRF_COOKIE_NAME, csrfToken, {
-      httpOnly: false,
-      secure,
-      sameSite: 'Lax',
-      maxAge: 60 * 60 * 12
-    }));
-
-    return new Response(
-      JSON.stringify({
-        admin: {
-          id: admin.id,
-          email: admin.email,
-          name: admin.name,
-          role: admin.role
-        },
-        csrfToken
-      }),
-      { status: 200, headers }
-    );
-  }
-
-  // CSRF check for all other mutations under /api/admin/*
+  // CSRF check for all mutations under /api/admin/*
   if (method !== 'GET' && method !== 'HEAD' && method !== 'OPTIONS') {
     if (!verifyCsrfAndOrigin(request, env)) {
       return errorResponse('Invalid CSRF token or origin.', 403, 'CSRF_FAILED');
@@ -906,9 +816,9 @@ export async function handleAdminRoutes(request, env, url) {
     return json({
       settings: {
         storeName: settings?.store_name || 'Udhaya Wooden Toys',
-        whatsappNumber: settings?.whatsapp_number || '919876543210',
-        contactEmail: settings?.contact_email || 'hello@udhayatoys.in',
-        supportPhone: settings?.support_phone || '+91 98765 43210',
+        whatsappNumber: settings?.whatsapp_number || '919994243899',
+        contactEmail: settings?.contact_email || 'udhayawoodentoys@gmail.com',
+        supportPhone: settings?.support_phone || '+91 99942 43899',
         shippingChargePaise: settings?.shipping_charge_paise ?? 9900,
         freeShippingThresholdPaise: settings?.free_shipping_threshold_paise ?? 149900,
         storeAddress: settings?.store_address || ''

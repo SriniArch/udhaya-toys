@@ -82,11 +82,8 @@ export function fetchOrderByReference(reference) {
 }
 
 // Admin APIs
-export function adminLogin(email, password) {
-  return request('/api/admin/login', {
-    method: 'POST',
-    body: { email, password }
-  });
+export function getAdminGoogleLoginUrl() {
+  return '/api/admin/auth/google';
 }
 
 export function adminLogout() {

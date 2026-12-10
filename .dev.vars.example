@@ -2,3 +2,10 @@
 ADMIN_SESSION_SECRET=replace-with-a-long-random-secret-at-least-32-chars
 # Optional: comma-separated allowed origins for CORS/CSRF in local dev
 ALLOWED_ORIGINS=http://localhost:3000,http://127.0.0.1:8787
+
+# Google OAuth credentials for admin authentication
+CLIENT_ID=your-google-oauth-client-id.apps.googleusercontent.com
+CLIENT_SECRET=your-google-oauth-client-secret
+REDIRECT_URI=https://udhayatoys.com/auth/google/callback
+# Optional: comma-separated list of Google emails allowed to auto-provision as admin
+ADMIN_EMAILS=admin@udhayatoys.in

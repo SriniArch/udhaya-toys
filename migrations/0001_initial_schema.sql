@@ -156,9 +156,9 @@ CREATE TABLE IF NOT EXISTS inventory_movements (
 CREATE TABLE IF NOT EXISTS store_settings (
   id INTEGER PRIMARY KEY CHECK (id = 1),
   store_name TEXT NOT NULL DEFAULT 'Udhaya Wooden Toys',
-  whatsapp_number TEXT NOT NULL DEFAULT '919876543210',
-  contact_email TEXT NOT NULL DEFAULT 'hello@udhayatoys.in',
-  support_phone TEXT NOT NULL DEFAULT '+91 98765 43210',
+  whatsapp_number TEXT NOT NULL DEFAULT '919994243899',
+  contact_email TEXT NOT NULL DEFAULT 'udhayawoodentoys@gmail.com',
+  support_phone TEXT NOT NULL DEFAULT '+91 99942 43899',
   shipping_charge_paise INTEGER NOT NULL DEFAULT 9900 CHECK (shipping_charge_paise >= 0),
   free_shipping_threshold_paise INTEGER NOT NULL DEFAULT 149900 CHECK (free_shipping_threshold_paise >= 0),
   store_address TEXT NOT NULL DEFAULT 'Udhaya Toys, No.328.Rajakkamangalam Road, Chettikulam Nagercoil -629002.',

@@ -158,3 +158,8 @@ export function generateRandomToken(byteLength = 24) {
   const bytes = crypto.getRandomValues(new Uint8Array(byteLength));
   return toBase64Url(bytes);
 }
+
+export async function sha256Base64Url(input) {
+  const digest = await crypto.subtle.digest('SHA-256', encoder.encode(input));
+  return toBase64Url(new Uint8Array(digest));
+}

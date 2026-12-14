@@ -1,5 +1,6 @@
 import { Basket } from '@/components/basket';
-import { Footer, MaintenanceBanner, Navigation } from '@/components/common';
+import { FloatingWhatsApp, Footer, MaintenanceBanner, Navigation } from '@/components/common';
+import { WishlistDrawer } from '@/components/wishlist';
 import * as ROUTES from '@/constants/routes';
 import { createBrowserHistory } from 'history';
 import React from 'react';
@@ -14,6 +15,7 @@ const AppRouter = () => (
       <Navigation />
       <MaintenanceBanner />
       <Basket />
+      <WishlistDrawer />
       <Switch>
         <Route component={view.Home} exact path={ROUTES.HOME} />
         <Route component={view.Shop} exact path={ROUTES.SHOP} />
@@ -38,6 +40,7 @@ const AppRouter = () => (
         <Route component={view.PageNotFound} />
       </Switch>
       <Footer />
+      <FloatingWhatsApp />
     </>
   </Router>
 );

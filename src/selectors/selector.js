@@ -18,9 +18,17 @@ export const selectFilter = (products, filter) => {
       || (product.sku && product.sku.toLowerCase().includes(keyword))
       || (product.categoryName && product.categoryName.toLowerCase().includes(keyword));
 
-    const matchCategory = !category
-      || (product.categorySlug && product.categorySlug.toLowerCase() === category)
-      || (product.categoryName && product.categoryName.toLowerCase() === category);
+    let matchCategory = true;
+    if (category === 'brass') {
+      const hay = `${product.categorySlug || ''} ${product.categoryName || ''} ${product.material || ''} ${product.name || ''}`.toLowerCase();
+      matchCategory = hay.includes('brass');
+    } else if (category === 'wooden') {
+      const hay = `${product.categorySlug || ''} ${product.categoryName || ''} ${product.material || ''} ${product.name || ''}`.toLowerCase();
+      matchCategory = !hay.includes('brass');
+    } else if (category) {
+      matchCategory = (product.categorySlug && product.categorySlug.toLowerCase() === category)
+        || (product.categoryName && product.categoryName.toLowerCase() === category);
+    }
 
     const matchStock = !filter.inStockOnly || product.stockQuantity > 0;
 

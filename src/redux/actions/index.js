@@ -6,4 +6,5 @@ export * as miscActions from './miscActions';
 export * as productActions from './productActions';
 export * as profileActions from './profileActions';
 export * as userActions from './userActions';
+export * as wishlistActions from './wishlistActions';
 

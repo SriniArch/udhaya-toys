@@ -15,7 +15,7 @@ const composeEnhancer = (typeof window !== 'undefined' && window.__REDUX_DEVTOOL
 const persistConfig = {
   key: 'udhaya-toys-v2',
   storage,
-  whitelist: ['basket']
+  whitelist: ['basket', 'wishlist']
 };
 
 export default () => {
